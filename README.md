@@ -184,6 +184,7 @@ it will be cleaned up later too.
 
 ## Documentation
 
+The documentation is online: [jubarriere.github.io/libft-tester](https://jubarriere.github.io/libft-tester/)
 The code is commented with [Doxygen](https://www.doxygen.nl/), so you can
 generate an HTML documentation of every function in the tester.
 
