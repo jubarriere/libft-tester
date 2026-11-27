@@ -10,25 +10,43 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_memset
+/**
+ * @file ft_memset_test.c
+ * @brief Tests for ft_memset.
  *
- *	Compares ft_memset with the libc memset.
- *	Cases tested :
- *	1. fill whole buffer;
- *	2. one byte short : last byte must stay intact;
- *	3. partial fill;
- *	4. n = 1;
- *	5. n = 0 : buffer unchanged;
- *	6. c = 0;
- *	7. c = 127 (max signed char);
- *	8. c = 128 (max signed char + 1);
- *	9. c = 255 (max unsigned char);
- *	10. c > 255 only the low byte is kept
- *	11. c < 0 : -1 becomes 0xFF;
- *	n larger than buffer is not tested : undefined behaviour.
+ * Compares ft_memset with the libc memset.
+ *
+ * Cases tested:
+ * 1. fill the whole buffer;
+ * 2. one byte short: the last byte must stay untouched;
+ * 3. partial fill;
+ * 4. n = 1;
+ * 5. n = 0: the buffer stays the same;
+ * 6. c = 0;
+ * 7. c = 127 (max signed char);
+ * 8. c = 128 (max signed char + 1);
+ * 9. c = 255 (max unsigned char);
+ * 10. c > 255: only the low byte is kept;
+ * 11. c < 0: -1 becomes 0xFF.
+ *
+ * @note n bigger than the buffer isn't tested: it's undefined
+ * behaviour.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Fills two identical buffers, one with ft_memset and one
+ * with memset, then compares them.
+ *
+ * Both buffers start full of 'x' so I can see if anything was
+ * written past n. It also checks that ft_memset returns the
+ * buffer it was given.
+ *
+ * @param c The value to write.
+ * @param n How many bytes to fill.
+ * @return 0 if both buffers match, 1 otherwise.
+ */
 
 static int	ft_check_memset(int c, size_t n)
 {
@@ -44,6 +62,13 @@ static int	ft_check_memset(int c, size_t n)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_memset case and prints the result.
+ *
+ * Prints `ft_memset : OK` if all the cases pass,
+ * or `ft_memset : KO` as soon as one of them fails.
+ */
 
 void	ft_memset_test(void)
 {

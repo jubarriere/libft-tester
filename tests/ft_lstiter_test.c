@@ -10,16 +10,26 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstiter
+/**
+ * @file ft_lstiter_test.c
+ * @brief Tests for ft_lstiter.
  *
- *	Builds a test list and checks the result of ft_lstiter.
- *	Cases tested :
- *	1. every node is modified, including the last one;
- * 	2. lst = NULL : no crash;
- * 	3. f = NULL : no crash;
+ * Builds a small test list and checks what ft_lstiter does with it.
+ *
+ * Cases tested:
+ * 1. every node is changed, the last one included;
+ * 2. lst = NULL: no crash;
+ * 3. f = NULL: no crash.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief The function given to ft_lstiter in the tests: it puts
+ * the letters at even indexes of the content in uppercase.
+ *
+ * @param content The node content, used as a char *.
+ */
 
 static void	ft_upper_content(void *content)
 {
@@ -35,6 +45,13 @@ static void	ft_upper_content(void *content)
 		i++;
 	}
 }
+
+/**
+ * @brief Runs every ft_lstiter case and prints the result.
+ *
+ * Prints `ft_lstiter : OK` if all the cases pass,
+ * or `ft_lstiter : KO` as soon as one of them fails.
+ */
 
 void	ft_lstiter_test(void)
 {

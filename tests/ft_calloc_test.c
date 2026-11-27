@@ -10,21 +10,38 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_calloc
+/**
+ * @file ft_calloc_test.c
+ * @brief Tests for ft_calloc.
  *
- *	Compares ft_calloc with the libc calloc.
- *	Cases tested :
- *	1. normal allocation;
- *	2. array of int;
- *	3. large allocation;
- *	4. n = 0;
- *	5. size = 0;
- *	6. both = 0;
- *	7. overflow (SIZE_MAX * 2) : must return (NULL);
- *	Run make : Valgrind must report leaks.
+ * Compares ft_calloc with the libc calloc.
+ *
+ * Cases tested:
+ * 1. normal allocation;
+ * 2. array of int;
+ * 3. big allocation;
+ * 4. n = 0;
+ * 5. size = 0;
+ * 6. both = 0;
+ * 7. overflow (SIZE_MAX * 2): it must return NULL.
+ *
+ * @note Run `make`: Valgrind must not report any leak.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Allocates with ft_calloc and calloc and compares the two
+ * results.
+ *
+ * If n * size overflows, both must return NULL. Otherwise both
+ * must succeed or both must fail, and the memory must be all
+ * zeros. Both pointers are freed before returning.
+ *
+ * @param n Number of elements.
+ * @param size Size of one element.
+ * @return 0 if both functions behave the same, 1 otherwise.
+ */
 
 static int	ft_check_calloc(size_t n, size_t size)
 {
@@ -50,6 +67,13 @@ static int	ft_check_calloc(size_t n, size_t size)
 	free(libc_ret);
 	return (result);
 }
+
+/**
+ * @brief Runs every ft_calloc case and prints the result.
+ *
+ * Prints `ft_calloc : OK` if all the cases pass,
+ * or `ft_calloc : KO` as soon as one of them fails.
+ */
 
 void	ft_calloc_test(void)
 {

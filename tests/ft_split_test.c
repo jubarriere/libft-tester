@@ -10,24 +10,35 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_split
+/**
+ * @file ft_split_test.c
+ * @brief Tests for ft_split.
  *
- *	Compares ft_split with the expected result written by hand.
- *	Cases tested :
- *	1. normal case;
- *	2. separator at start, at end and repeated;
- *	3. no separator, one word;
- *	4. empty string : only NULL;
- *	5. only separators : only NULL;
- *	6. other separator;
- *	7. c = '\0' : whole string as one word;
- *	8. single char word;
- *	9. single word surrounded by separators;
- *	10. NULL string;
- Run make : Valgrind must report no leaks.
-*/
+ * Compares ft_split with the expected result, written by hand.
+ *
+ * Cases tested:
+ * 1. normal case;
+ * 2. separators at the start, at the end and repeated;
+ * 3. no separator, one word;
+ * 4. empty string: only NULL;
+ * 5. only separators: only NULL;
+ * 6. another separator;
+ * 7. c = `\0`: the whole string is one word;
+ * 8. a one-char word;
+ * 9. a single word surrounded by separators;
+ * 10. NULL string.
+ *
+ * @note Run `make`: Valgrind must not report any leak.
+ */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Frees an array returned by ft_split: every string,
+ * then the array itself.
+ *
+ * @param tab The NULL-terminated array to free.
+ */
 
 static void	ft_free_tab(char **tab)
 {
@@ -41,6 +52,20 @@ static void	ft_free_tab(char **tab)
 	}
 	free(tab);
 }
+
+/**
+ * @brief Calls ft_split and compares every word with the
+ * expected array.
+ *
+ * It also checks that the result ends with NULL at the right
+ * place, not too early and not too late. The result is always
+ * freed before returning.
+ *
+ * @param s The string to split.
+ * @param c The separator.
+ * @param expected The words I expect, ending with NULL.
+ * @return 0 if the result is the expected one, 1 otherwise.
+ */
 
 static int	ft_check_split(char const *s, char c, char **expected)
 {
@@ -68,6 +93,13 @@ static int	ft_check_split(char const *s, char c, char **expected)
 	ft_free_tab(ft_ret);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_split case and prints the result.
+ *
+ * Prints `ft_split : OK` if all the cases pass,
+ * or `ft_split : KO` as soon as one of them fails.
+ */
 
 void	ft_split_test(void)
 {

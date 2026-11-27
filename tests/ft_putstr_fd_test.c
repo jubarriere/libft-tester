@@ -10,20 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_putstr_fd
+/**
+ * @file ft_putstr_fd_test.c
+ * @brief Tests for ft_putstr_fd.
  *
- *	Writes in test.txt with ft_putstr_fd, reads it back and
- *	compares with the expected string. test.txt is deleted at the end.
- *	Cases tested :
- *	1. normal string;
- * 	2. empty string : nothing written;
- * 	3. special characters;
- *	4. \0 in the middle : stops there;
- *	5. bytes > 127;
- *	6. NULL : nothing written, no crash;
+ * Writes into test.txt, reads the file back and compares what's
+ * inside with what I expect. test.txt is deleted at the end.
+ *
+ * Cases tested:
+ * 1. a normal string;
+ * 2. empty string: nothing written;
+ * 3. special characters;
+ * 4. `\0` in the middle: it stops there;
+ * 5. bytes > 127;
+ * 6. NULL: nothing written, no crash.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Writes s into test.txt with ft_putstr_fd and compares
+ * the file with the expected string.
+ *
+ * @param s The string to write.
+ * @param expected What the file should contain.
+ * @return 0 if the file is right, 1 otherwise (or if test.txt
+ * can't be opened or read).
+ */
 
 static int	ft_check_putstr_fd(char *s, char *expected)
 {
@@ -48,6 +61,13 @@ static int	ft_check_putstr_fd(char *s, char *expected)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_putstr_fd case and prints the result.
+ *
+ * Prints `ft_putstr_fd : OK` if all the cases pass,
+ * or `ft_putstr_fd : KO` as soon as one of them fails.
+ */
 
 void	ft_putstr_fd_test(void)
 {

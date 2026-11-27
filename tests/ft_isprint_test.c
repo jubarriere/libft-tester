@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_isprint
+/**
+ * @file ft_isprint_test.c
+ * @brief Tests for ft_isprint.
  *
- *	Compares ft_isprint with the libc isprint
- *	for every value from -1 (EOF) to 255.
- *	Only checks whether both results are zero or non-zeros :
- *	the libc may return any non-zero value for "true".
+ * Compares ft_isprint with the libc isprint for every
+ * value from -1 (EOF) to 255.
+ *
+ * I only check whether both results are zero or non-zero:
+ * the libc is allowed to return any non-zero value for "true".
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_isprint case and prints the result.
+ *
+ * Prints `ft_isprint : OK` if all the cases pass,
+ * or `ft_isprint : KO` as soon as one of them fails.
+ */
 
 void	ft_isprint_test(void)
 {

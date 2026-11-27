@@ -10,14 +10,23 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_tolower
+/**
+ * @file ft_tolower_test.c
+ * @brief Tests for ft_tolower.
  *
- *	Compares ft_tolower with the libc tolower for every value from
-		-1 (EOF) to 255.
- *	Characters outside the letter range must be returned unchanged.
+ * Compares ft_tolower with the libc tolower for every
+ * value from -1 (EOF) to 255.
+ * Anything that isn't a letter must come back unchanged.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_tolower case and prints the result.
+ *
+ * Prints `ft_tolower : OK` if all the cases pass,
+ * or `ft_tolower : KO` as soon as one of them fails.
+ */
 
 void	ft_tolower_test(void)
 {

@@ -10,22 +10,35 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_putnbr_fd
+/**
+ * @file ft_putnbr_fd_test.c
+ * @brief Tests for ft_putnbr_fd.
  *
- *	Writes in test.txt with ft_putnbr_fd, reads it back and compares with
- *	the expected number as text. test.txt is deleted at the end.
- *	Cases tested :
- *	1. positive number;
- * 	2. negative number;
- * 	3. zero;
- *	4. one digit;
- *	5. power of 10;
- *	6. -1;
- *	7. INT_MAX;
- *	8. INT_MIN;
+ * Writes into test.txt, reads the file back and compares what's
+ * inside with what I expect. test.txt is deleted at the end.
+ *
+ * Cases tested:
+ * 1. positive number;
+ * 2. negative number;
+ * 3. zero;
+ * 4. a single digit;
+ * 5. a power of 10;
+ * 6. -1;
+ * 7. INT_MAX;
+ * 8. INT_MIN.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Writes n into test.txt with ft_putnbr_fd and compares
+ * the file with the expected number as text.
+ *
+ * @param n The number to write.
+ * @param expected What the file should contain.
+ * @return 0 if the file is right, 1 otherwise (or if test.txt
+ * can't be opened or read).
+ */
 
 static int	ft_check_putnbr_fd(int n, char *expected)
 {
@@ -50,6 +63,13 @@ static int	ft_check_putnbr_fd(int n, char *expected)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_putnbr_fd case and prints the result.
+ *
+ * Prints `ft_putnbr_fd : OK` if all the cases pass,
+ * or `ft_putnbr_fd : KO` as soon as one of them fails.
+ */
 
 void	ft_putnbr_fd_test(void)
 {

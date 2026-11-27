@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_isalnum
+/**
+ * @file ft_isalnum_test.c
+ * @brief Tests for ft_isalnum.
  *
- *	Compares ft_isalnum with the libc isalnum
- *	for every value from -1 (EOF) to 255.
- *	Only checks whether both results are zero or non-zeros :
- *	the libc may return any non-zero value for "true".
+ * Compares ft_isalnum with the libc isalnum for every
+ * value from -1 (EOF) to 255.
+ *
+ * I only check whether both results are zero or non-zero:
+ * the libc is allowed to return any non-zero value for "true".
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_isalnum case and prints the result.
+ *
+ * Prints `ft_isalnum : OK` if all the cases pass,
+ * or `ft_isalnum : KO` as soon as one of them fails.
+ */
 
 void	ft_isalnum_test(void)
 {

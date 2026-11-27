@@ -10,20 +10,31 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strlen
+/**
+ * @file ft_strlen_test.c
+ * @brief Tests for ft_strlen.
  *
- *	Compares ft_strlen with the libc strlen.
- *	Cases tested :
- *	1. empty string;
- *	2. single char;
- *	3. normal string with char;
- *	4. \0 in the middle : stops at the first \0;
- *	5. special characters (\t, \n);
- *	6. long string (9999 chars);
- *	NULL is not tested : the libc strlen crashes too.
+ * Compares ft_strlen with the libc strlen.
+ *
+ * Cases tested:
+ * 1. empty string;
+ * 2. a single char;
+ * 3. a normal string;
+ * 4. `\0` in the middle: it must stop at the first `\0`;
+ * 5. special characters (`\t`, `\n`);
+ * 6. a long string (9999 chars).
+ *
+ * @note NULL isn't tested: the libc strlen crashes on it too.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_strlen case and prints the result.
+ *
+ * Prints `ft_strlen : OK` if all the cases pass,
+ * or `ft_strlen : KO` as soon as one of them fails.
+ */
 
 void	ft_strlen_test(void)
 {

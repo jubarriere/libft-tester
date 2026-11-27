@@ -10,17 +10,29 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstdelone
+/**
+ * @file ft_lstdelone_test.c
+ * @brief Tests for ft_lstdelone.
  *
- *	Builds a test list and checks the result of ft_lstdelone.
- *	Cases tested :
- *	1. deleting a node in the middle : neighbours untouched;
- * 	2. deleting the remaining nodes;
- * 	3. node = NULL : no crash;
- * 	Run make : Valgrind must report no leaks or invalid reads.
+ * Builds a small test list and checks what ft_lstdelone does with it.
+ *
+ * Cases tested:
+ * 1. deleting a node in the middle: its neighbours stay untouched;
+ * 2. deleting the remaining nodes;
+ * 3. node = NULL: no crash.
+ *
+ * @note Run `make`: Valgrind must not report any leak or invalid
+ * read.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_lstdelone case and prints the result.
+ *
+ * Prints `ft_lstdelone : OK` if all the cases pass,
+ * or `ft_lstdelone : KO` as soon as one of them fails.
+ */
 
 void	ft_lstdelone_test(void)
 {

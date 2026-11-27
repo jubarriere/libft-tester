@@ -10,20 +10,36 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_memcmp
+/**
+ * @file ft_memcmp_test.c
+ * @brief Tests for ft_memcmp.
  *
- *	Compares ft_memcmp with the libc memcmp.
- *	Cases tested :
- *	1. identical memory areas;
- *	2. different before n;
- *	3. different after n;
- *	4. n = 0, always 0;
- *	5. bytes > 127;
- *	6. different after \0 : memcmp must not stop at \0;
- *	7. n includes the final \0 : \0 compared with another char
+ * Compares ft_memcmp with the libc memcmp.
+ *
+ * Cases tested:
+ * 1. identical memory areas;
+ * 2. a difference before n;
+ * 3. a difference after n;
+ * 4. n = 0: always 0;
+ * 5. bytes > 127;
+ * 6. a difference after a `\0`: memcmp must not stop at `\0`;
+ * 7. n includes the final `\0`: `\0` compared with another char.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_memcmp and memcmp with the same arguments and
+ * checks the results have the same sign.
+ *
+ * Only the sign matters: the exact value can be different from
+ * one libc to another.
+ *
+ * @param s1 First memory area.
+ * @param s2 Second memory area.
+ * @param n How many bytes to compare.
+ * @return 0 if both functions agree, 1 otherwise.
+ */
 
 static int	ft_check_memcmp(const void *s1, const void *s2, size_t n)
 {
@@ -38,6 +54,13 @@ static int	ft_check_memcmp(const void *s1, const void *s2, size_t n)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_memcmp case and prints the result.
+ *
+ * Prints `ft_memcmp : OK` if all the cases pass,
+ * or `ft_memcmp : KO` as soon as one of them fails.
+ */
 
 void	ft_memcmp_test(void)
 {

@@ -10,17 +10,27 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstsize
+/**
+ * @file ft_lstsize_test.c
+ * @brief Tests for ft_lstsize.
  *
- *	Builds a test list and checks the result of ft_lstsize.
- *	Cases tested :
- *	1. empty list : 0;
- * 	2. one node : 1;
- * 	3. several nodes : 3;
- * 	4. starting in the middle of the list : 2;
+ * Builds a small test list and checks what ft_lstsize does with it.
+ *
+ * Cases tested:
+ * 1. empty list: 0;
+ * 2. one node: 1;
+ * 3. several nodes: 3;
+ * 4. starting from the middle of the list: 2.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_lstsize case and prints the result.
+ *
+ * Prints `ft_lstsize : OK` if all the cases pass,
+ * or `ft_lstsize : KO` as soon as one of them fails.
+ */
 
 void	ft_lstsize_test(void)
 {

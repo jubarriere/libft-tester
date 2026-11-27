@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_isalpha
+/**
+ * @file ft_isalpha_test.c
+ * @brief Tests for ft_isalpha.
  *
- *	Compares ft_isalpha with the libc isalpha
- *	for every value from -1 (EOF) to 255.
- *	Only checks whether both results are zero or non-zeros :
- *	the libc may return any non-zero value for "true".
+ * Compares ft_isalpha with the libc isalpha for every
+ * value from -1 (EOF) to 255.
+ *
+ * I only check whether both results are zero or non-zero:
+ * the libc is allowed to return any non-zero value for "true".
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_isalpha case and prints the result.
+ *
+ * Prints `ft_isalpha : OK` if all the cases pass,
+ * or `ft_isalpha : KO` as soon as one of them fails.
+ */
 
 void	ft_isalpha_test(void)
 {

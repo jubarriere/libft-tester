@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_isascii
+/**
+ * @file ft_isascii_test.c
+ * @brief Tests for ft_isascii.
  *
- *	Compares ft_isascii with the libc isascii
- *	for every value from -1 (EOF) to 255.
- *	Only checks whether both results are zero or non-zeros :
- *	the libc may return any non-zero value for "true".
+ * Compares ft_isascii with the libc isascii for every
+ * value from -1 (EOF) to 255.
+ *
+ * I only check whether both results are zero or non-zero:
+ * the libc is allowed to return any non-zero value for "true".
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_isascii case and prints the result.
+ *
+ * Prints `ft_isascii : OK` if all the cases pass,
+ * or `ft_isascii : KO` as soon as one of them fails.
+ */
 
 void	ft_isascii_test(void)
 {

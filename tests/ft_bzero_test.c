@@ -10,18 +10,32 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_bzero
+/**
+ * @file ft_bzero_test.c
+ * @brief Tests for ft_bzero.
  *
- *	Compares ft_bzero with the libc bzero.
- *	Cases tested :
- *	1. fill whole buffer;
- *	2. one byte short : last byte must stay intact;
- *	3. partial fill;
- *	4. n = 1;
- *	5. n = 0 : buffer unchanged;
+ * Compares ft_bzero with the libc bzero.
+ *
+ * Cases tested:
+ * 1. clear the whole buffer;
+ * 2. one byte short: the last byte must stay untouched;
+ * 3. partial clear;
+ * 4. n = 1;
+ * 5. n = 0: the buffer stays the same.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Clears two identical buffers, one with ft_bzero and one
+ * with bzero, then compares them.
+ *
+ * Both buffers start full of 'x' so a byte written too far
+ * shows up right away.
+ *
+ * @param n How many bytes to set to zero.
+ * @return 0 if both buffers match, 1 otherwise.
+ */
 
 static int	ft_check_bzero(size_t n)
 {
@@ -36,6 +50,13 @@ static int	ft_check_bzero(size_t n)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_bzero case and prints the result.
+ *
+ * Prints `ft_bzero : OK` if all the cases pass,
+ * or `ft_bzero : KO` as soon as one of them fails.
+ */
 
 void	ft_bzero_test(void)
 {

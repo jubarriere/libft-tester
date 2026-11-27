@@ -10,24 +10,41 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_memmove
+/**
+ * @file ft_memmove_test.c
+ * @brief Tests for ft_memmove.
  *
- *	Compares ft_memmove with the libc memmove.
- *	Cases tested :
- *	1. shift left , no overlaps;
- *	2. shift right, no overlaps;
- *	3. shift left, overlap;
- *	4. shift right, overlap;
- *	5. shift left by 1, whole buffer;
- *	6. shift right by 1, whole buffer;
- *	7. dst = src, no move;
- *	8. n = 0, no move;
- *	9. n = 1, shift left;
- *	10. n = 1, shift right;
- *	11. shift right, end last byte;
+ * Compares ft_memmove with the libc memmove.
+ *
+ * Cases tested:
+ * 1. shift left, no overlap;
+ * 2. shift right, no overlap;
+ * 3. shift left, with overlap;
+ * 4. shift right, with overlap;
+ * 5. shift left by 1, whole buffer;
+ * 6. shift right by 1, whole buffer;
+ * 7. dst = src: nothing moves;
+ * 8. n = 0: nothing moves;
+ * 9. n = 1, shift left;
+ * 10. n = 1, shift right;
+ * 11. shift right up to the last byte.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Moves part of a buffer onto itself, once with ft_memmove
+ * and once with memmove, then compares the two buffers.
+ *
+ * Both buffers start with the same 50 characters, so any
+ * overlap problem changes the result. It also checks that
+ * ft_memmove returns dst.
+ *
+ * @param dst_pos Where the bytes go, as an index in the buffer.
+ * @param src_pos Where the bytes come from, as an index.
+ * @param n How many bytes to move.
+ * @return 0 if both buffers match, 1 otherwise.
+ */
 
 static int	ft_check_memmove(size_t dst_pos, size_t src_pos, size_t n)
 {
@@ -44,6 +61,13 @@ static int	ft_check_memmove(size_t dst_pos, size_t src_pos, size_t n)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_memmove case and prints the result.
+ *
+ * Prints `ft_memmove : OK` if all the cases pass,
+ * or `ft_memmove : KO` as soon as one of them fails.
+ */
 
 void	ft_memmove_test(void)
 {

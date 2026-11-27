@@ -10,24 +10,36 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strrchr
+/**
+ * @file ft_strrchr_test.c
+ * @brief Tests for ft_strrchr.
  *
- *	Compares ft_strrchr with the libc strrchr.
- *	Cases tested :
- *	1. c in last position;
- *	2. c in first position;
- *	3. c in middle position;
- *	4. several occurrences, must find the last one;
- *	5. c not found : NULL;
- *	6. c = '\0' : must find the address of the final \0;
- *	7. empty string;
- *	8. c > 255, only the low byte kept;
- *	9. same byte > 127 (\xfe) searched with c = 254;
- *	10. same byte > 127 (\xfe) searched with a negative c (-2);
- *	11. same byte > 127 (\xfe) searched with c > 255 (254 + 256);
+ * Compares ft_strrchr with the libc strrchr.
+ *
+ * Cases tested:
+ * 1. c in last position;
+ * 2. c in first position;
+ * 3. c in the middle;
+ * 4. several occurrences: it must find the last one;
+ * 5. c not found: NULL;
+ * 6. c = `\0`: it must return the address of the final `\0`;
+ * 7. empty string;
+ * 8. c > 255: only the low byte is kept;
+ * 9. a byte > 127 (`\xfe`) searched with c = 254;
+ * 10. the same byte searched with a negative c (-2);
+ * 11. the same byte searched with c > 255 (254 + 256).
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_strrchr and strrchr with the same arguments and
+ * checks they return the same pointer.
+ *
+ * @param s The string to search.
+ * @param c The character to look for.
+ * @return 0 if both functions agree, 1 otherwise.
+ */
 
 static int	ft_check_strrchr(const char *s, int c)
 {
@@ -41,6 +53,13 @@ static int	ft_check_strrchr(const char *s, int c)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_strrchr case and prints the result.
+ *
+ * Prints `ft_strrchr : OK` if all the cases pass,
+ * or `ft_strrchr : KO` as soon as one of them fails.
+ */
 
 void	ft_strrchr_test(void)
 {

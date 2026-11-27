@@ -10,19 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strdup
+/**
+ * @file ft_strdup_test.c
+ * @brief Tests for ft_strdup.
  *
- *	Compares ft_strdup with the libc strdup.
- *	Cases tested :
- *	1. normal string;
- *	2. empty string;
- *	3. long string (9999 chars);
- *	4. \0 in the middle : copies the first part only;
- *	5. special characters;
- *	6. bytes > 127;
+ * Compares ft_strdup with the libc strdup.
+ *
+ * Cases tested:
+ * 1. normal string;
+ * 2. empty string;
+ * 3. long string (9999 chars);
+ * 4. `\0` in the middle: only the first part is copied;
+ * 5. special characters;
+ * 6. bytes > 127.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Duplicates s with ft_strdup and strdup and compares the
+ * two copies.
+ *
+ * It fails right away if ft_strdup returns s itself instead of
+ * a new string. Both copies are freed before returning.
+ *
+ * @param s The string to duplicate.
+ * @return 0 if both copies match, 1 otherwise.
+ */
 
 static int	ft_check_strdup(const char *s)
 {
@@ -46,6 +60,13 @@ static int	ft_check_strdup(const char *s)
 	free(libc_dup);
 	return (result);
 }
+
+/**
+ * @brief Runs every ft_strdup case and prints the result.
+ *
+ * Prints `ft_strdup : OK` if all the cases pass,
+ * or `ft_strdup : KO` as soon as one of them fails.
+ */
 
 void	ft_strdup_test(void)
 {

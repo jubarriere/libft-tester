@@ -10,17 +10,28 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstclear
+/**
+ * @file ft_lstclear_test.c
+ * @brief Tests for ft_lstclear.
  *
- *	Builds a test list and checks the result of ft_lstclear.
- *	Cases tested :
- *	1. list of 3 nodes : head must be NULL after the call;
- * 	2. empty list : no crash;
- * 	3. lst = NULL : no crash;
- * 	Run make : Valgrind must report no leaks.
+ * Builds a small test list and checks what ft_lstclear does with it.
+ *
+ * Cases tested:
+ * 1. list of 3 nodes: the head must be NULL after the call;
+ * 2. empty list: no crash;
+ * 3. lst = NULL: no crash.
+ *
+ * @note Run `make`: Valgrind must not report any leak.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_lstclear case and prints the result.
+ *
+ * Prints `ft_lstclear : OK` if all the cases pass,
+ * or `ft_lstclear : KO` as soon as one of them fails.
+ */
 
 void	ft_lstclear_test(void)
 {

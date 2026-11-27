@@ -10,20 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strjoin
+/**
+ * @file ft_strjoin_test.c
+ * @brief Tests for ft_strjoin.
  *
- *	Compares ft_strjoin with the expected result written by hand.
- *	Cases tested :
- *	1. normal join str;
- *	2. s1 empty, return ("" not NULL);
- *	3. s2 empty, return ("" not NULL);
- *	4. both empty, return ("" not NULL);
- *	5. \0 in the middle of s1 : stops here;
- *	6. special chars and byte > 127;
- *	7. s1 = NULL, s2 = NULL, both NULL : returns NULL
+ * Compares ft_strjoin with the expected result, written by hand.
+ *
+ * Cases tested:
+ * 1. normal join;
+ * 2. s1 empty: returns a string, not NULL;
+ * 3. s2 empty: returns a string, not NULL;
+ * 4. both empty: returns "", not NULL;
+ * 5. `\0` in the middle of s1: it stops there;
+ * 6. special chars and bytes > 127;
+ * 7. s1 = NULL, s2 = NULL, or both: returns NULL.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_strjoin and compares the result with the
+ * expected string, then frees it.
+ *
+ * @param s1 The first string.
+ * @param s2 The string added after s1.
+ * @param expected The string ft_strjoin should return.
+ * @return 0 if the result is the expected one, 1 otherwise.
+ */
 
 static int	ft_check_strjoin(char const *s1, char const *s2, char *expected)
 {
@@ -39,6 +52,13 @@ static int	ft_check_strjoin(char const *s1, char const *s2, char *expected)
 	free(ft_ret);
 	return (result);
 }
+
+/**
+ * @brief Checks that ft_strjoin returns NULL when s1, s2 or both
+ * are NULL.
+ *
+ * @return 0 if all three calls return NULL, 1 otherwise.
+ */
 
 static int	ft_check_strjoin_null(void)
 {
@@ -60,6 +80,13 @@ static int	ft_check_strjoin_null(void)
 	free(ft_ret);
 	return (result);
 }
+
+/**
+ * @brief Runs every ft_strjoin case and prints the result.
+ *
+ * Prints `ft_strjoin : OK` if all the cases pass,
+ * or `ft_strjoin : KO` as soon as one of them fails.
+ */
 
 void	ft_strjoin_test(void)
 {

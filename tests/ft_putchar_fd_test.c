@@ -10,18 +10,30 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_putchar_fd
+/**
+ * @file ft_putchar_fd_test.c
+ * @brief Tests for ft_putchar_fd.
  *
- *	Writes in test.txt with ft_putchar_fd, reads it back and checks that
- *	exactly 1 byte was written, equal to c. test.txt  is deleted at the end.
- *	Cases tested :
- *	1. normal char;
- * 	2. new line;
- * 	3. null char : 1 byte written;
- *	4. byte > 127;
+ * Writes into test.txt, reads the file back and compares what's
+ * inside with what I expect. test.txt is deleted at the end.
+ *
+ * Cases tested:
+ * 1. a normal char;
+ * 2. a newline;
+ * 3. the null char: exactly 1 byte must be written;
+ * 4. a byte > 127.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Writes c into test.txt with ft_putchar_fd and checks
+ * the file contains exactly that one byte.
+ *
+ * @param c The char to write.
+ * @return 0 if the file is right, 1 otherwise (or if test.txt
+ * can't be opened).
+ */
 
 static int	ft_check_putchar_fd(char c)
 {
@@ -43,6 +55,13 @@ static int	ft_check_putchar_fd(char c)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_putchar_fd case and prints the result.
+ *
+ * Prints `ft_putchar_fd : OK` if all the cases pass,
+ * or `ft_putchar_fd : KO` as soon as one of them fails.
+ */
 
 void	ft_putchar_fd_test(void)
 {

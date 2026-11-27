@@ -10,14 +10,23 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_toupper
+/**
+ * @file ft_toupper_test.c
+ * @brief Tests for ft_toupper.
  *
- *	Compares ft_toupper with the libc toupper for every value from
-		-1 (EOF) to 255.
- *	Characters outside the letter range must be returned unchanged.
+ * Compares ft_toupper with the libc toupper for every
+ * value from -1 (EOF) to 255.
+ * Anything that isn't a letter must come back unchanged.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_toupper case and prints the result.
+ *
+ * Prints `ft_toupper : OK` if all the cases pass,
+ * or `ft_toupper : KO` as soon as one of them fails.
+ */
 
 void	ft_toupper_test(void)
 {

@@ -10,27 +10,42 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strnstr
+/**
+ * @file ft_strnstr_test.c
+ * @brief Tests for ft_strnstr.
  *
- *	Compares ft_strnstr with the expected position written by hand.
- *	(no strnstr in the Linux libc)
- *	Cases tested :
- *	1. little found in the middle;
- *	2. little go past len : NULL;
- *	3. little fits exactly in len;
- *	4. little not found : NULL;
- *	5. several occurences: find the first one;
- *	6. little at the very end of big;
- *	7. partial match first, then the real match
- *	8. little empty : returns big;
- *	9. little empty : n = 0;
- *	10. n = 0, little not empty : NULL;
- *	11. big empty;
- *	12. little longer than big;
- *	13. n larger than big;
+ * The Linux libc has no strnstr, so ft_strnstr is compared with
+ * the expected position, written by hand.
+ *
+ * Cases tested:
+ * 1. little found in the middle;
+ * 2. little goes past len: NULL;
+ * 3. little fits exactly in len;
+ * 4. little not found: NULL;
+ * 5. several occurrences: it must find the first one;
+ * 6. little at the very end of big;
+ * 7. a partial match first, then the real match;
+ * 8. empty little: returns big;
+ * 9. empty little and n = 0;
+ * 10. n = 0 and little not empty: NULL;
+ * 11. empty big;
+ * 12. little longer than big;
+ * 13. n bigger than big.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_strnstr and checks the pointer it returns
+ * against the position I expect.
+ *
+ * @param big The string to search in.
+ * @param little The string to look for.
+ * @param n Maximum number of chars to search.
+ * @param pos Expected index of the match in big, or -1 if
+ * ft_strnstr should return NULL.
+ * @return 0 if the result is the expected one, 1 otherwise.
+ */
 
 static int	ft_check_strnstr(const char *big, const char *little, size_t n,
 		int pos)
@@ -43,6 +58,13 @@ static int	ft_check_strnstr(const char *big, const char *little, size_t n,
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_strnstr case and prints the result.
+ *
+ * Prints `ft_strnstr : OK` if all the cases pass,
+ * or `ft_strnstr : KO` as soon as one of them fails.
+ */
 
 void	ft_strnstr_test(void)
 {

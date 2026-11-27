@@ -10,16 +10,26 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstadd_back
+/**
+ * @file ft_lstadd_back_test.c
+ * @brief Tests for ft_lstadd_back.
  *
- *	Builds a test list and checks the result of ft_lstadd_back.
- *	Cases tested :
- *	1. adding to an empty list (first call);
- * 	2. adding behind the last node of an existing list;
- * 	3. final order of the nodes;
+ * Builds a small test list and checks what ft_lstadd_back does with it.
+ *
+ * Cases tested:
+ * 1. adding to an empty list (first call);
+ * 2. adding after the last node of an existing list;
+ * 3. the final order of the nodes.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_lstadd_back case and prints the result.
+ *
+ * Prints `ft_lstadd_back : OK` if all the cases pass,
+ * or `ft_lstadd_back : KO` as soon as one of them fails.
+ */
 
 void	ft_lstadd_back_test(void)
 {

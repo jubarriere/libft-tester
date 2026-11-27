@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_isdigit
+/**
+ * @file ft_isdigit_test.c
+ * @brief Tests for ft_isdigit.
  *
- *	Compares ft_isdigit with the libc isdigit
- *	for every value from -1 (EOF) to 255.
- *	Only checks whether both results are zero or non-zeros :
- *	the libc may return any non-zero value for "true".
+ * Compares ft_isdigit with the libc isdigit for every
+ * value from -1 (EOF) to 255.
+ *
+ * I only check whether both results are zero or non-zero:
+ * the libc is allowed to return any non-zero value for "true".
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_isdigit case and prints the result.
+ *
+ * Prints `ft_isdigit : OK` if all the cases pass,
+ * or `ft_isdigit : KO` as soon as one of them fails.
+ */
 
 void	ft_isdigit_test(void)
 {

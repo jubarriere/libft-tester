@@ -10,26 +10,39 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strlcat
+/**
+ * @file ft_strlcat_test.c
+ * @brief Tests for ft_strlcat.
  *
- *	Compares ft_strlcat with the libc strlcat.
- *	Cases tested :
- *	1. size larger than dst + src;
- *	2. size exactly fits src + dst and \0;
- *	3. truncation : size one byte short;
- *	4. truncation : size smaller than dst + src;
- *	5. size = dst + 1 : only \0 , nothing appended;
- *	6. size = dst : nothing appended;
- *	7. size smaller than dst : nothing appended;
- *	8. size = 0, dst unchanged;
- *	9. src empty;
- *	10. dst empty;
- *	11. dst empty, size smaller than src;
- *	12. dst and src empty;
- *	13. dst and src empty, size = 0;
+ * Compares ft_strlcat with the libc strlcat.
+ *
+ * Cases tested:
+ * 1. size bigger than dst + src;
+ * 2. size exactly fits dst + src and the `\0`;
+ * 3. truncation: size one byte short;
+ * 4. truncation: size smaller than dst + src;
+ * 5. size = length of dst + 1: nothing appended;
+ * 6. size = length of dst: nothing appended;
+ * 7. size smaller than dst: nothing appended;
+ * 8. size = 0: dst stays the same;
+ * 9. empty src;
+ * 10. empty dst;
+ * 11. empty dst, size smaller than src;
+ * 12. dst and src both empty;
+ * 13. dst and src both empty, size = 0.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs ft_strlcat and strlcat on two copies of the same
+ * dst and compares the strings and the return values.
+ *
+ * @param init What dst contains before the call.
+ * @param src The string to append.
+ * @param size The size given to strlcat.
+ * @return 0 if everything matches, 1 otherwise.
+ */
 
 static int	ft_check_strlcat(char *init, char *src, size_t size)
 {
@@ -47,6 +60,13 @@ static int	ft_check_strlcat(char *init, char *src, size_t size)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_strlcat case and prints the result.
+ *
+ * Prints `ft_strlcat : OK` if all the cases pass,
+ * or `ft_strlcat : KO` as soon as one of them fails.
+ */
 
 void	ft_strlcat_test(void)
 {

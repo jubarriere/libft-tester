@@ -10,21 +10,36 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strlcpy
+/**
+ * @file ft_strlcpy_test.c
+ * @brief Tests for ft_strlcpy.
  *
- *	Compares ft_strlcpy with the libc strlcpy.
- *	Cases tested :
- *	1. size larger than src;
- *	2. size exactly fits src and its \0;
- *	3. truncation : size one byte short than src;
- *	4. truncation : size smaller than src;
- *	5. size = 1 : only \0 is written;
- *	6. size = 0 : dst unchanged;
- *	7. src empty;
- *	8. src empty, size = 0;
+ * Compares ft_strlcpy with the libc strlcpy.
+ *
+ * Cases tested:
+ * 1. size bigger than src;
+ * 2. size exactly fits src and its `\0`;
+ * 3. truncation: size one byte short;
+ * 4. truncation: size smaller than src;
+ * 5. size = 1: only the `\0` is written;
+ * 6. size = 0: dst stays the same;
+ * 7. empty src;
+ * 8. empty src, size = 0.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs ft_strlcpy and strlcpy with the same arguments and
+ * compares both the buffers and the return values.
+ *
+ * Both buffers start full of 'x', so I compare all 50 bytes
+ * and not just the string.
+ *
+ * @param src The string to copy.
+ * @param size The size given to strlcpy.
+ * @return 0 if everything matches, 1 otherwise.
+ */
 
 static int	ft_check_strlcpy(const char *src, size_t size)
 {
@@ -42,6 +57,13 @@ static int	ft_check_strlcpy(const char *src, size_t size)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_strlcpy case and prints the result.
+ *
+ * Prints `ft_strlcpy : OK` if all the cases pass,
+ * or `ft_strlcpy : KO` as soon as one of them fails.
+ */
 
 void	ft_strlcpy_test(void)
 {

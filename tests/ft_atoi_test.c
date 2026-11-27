@@ -10,30 +10,41 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_atoi
+/**
+ * @file ft_atoi_test.c
+ * @brief Tests for ft_atoi.
  *
- *	Compares ft_atoi with the libc atoi.
- *	Cases tested :
- *	1. number positive;
- *	2. number negative;
- *	3. explicit + sign;
- *	4. zero;
- *	5. negative zero;
- *	6. leading zeros, positive number;
- *	7. leading spaces, positive number;
- *	8. whitespace types (\t \n \v \f \r), positive number;
- *	9. stops at the first non-digit;
- *	10. stops at a space between digits;
- *	11. no digit first : 0;
- *	12. double minus sign : 0;
- *	13. mixed signs : 0;
- *	14. space after the sign : 0;
- *	15. empty string : 0;
- *	16. INT_MAX;
- *	17. INT_MIN;
+ * Compares ft_atoi with the libc atoi.
+ *
+ * Cases tested:
+ * 1. positive number;
+ * 2. negative number;
+ * 3. explicit + sign;
+ * 4. zero;
+ * 5. negative zero;
+ * 6. leading zeros;
+ * 7. leading spaces;
+ * 8. every kind of whitespace (`\t` `\n` `\v` `\f` `\r`);
+ * 9. it stops at the first non-digit;
+ * 10. it stops at a space between digits;
+ * 11. no digit first: 0;
+ * 12. double minus sign: 0;
+ * 13. mixed signs: 0;
+ * 14. space after the sign: 0;
+ * 15. empty string: 0;
+ * 16. INT_MAX;
+ * 17. INT_MIN.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_atoi and atoi on the same string and compares
+ * the results.
+ *
+ * @param str The string to convert.
+ * @return 0 if both functions agree, 1 otherwise.
+ */
 
 static int	ft_check_atoi(const char *str)
 {
@@ -47,6 +58,13 @@ static int	ft_check_atoi(const char *str)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_atoi case and prints the result.
+ *
+ * Prints `ft_atoi : OK` if all the cases pass,
+ * or `ft_atoi : KO` as soon as one of them fails.
+ */
 
 void	ft_atoi_test(void)
 {

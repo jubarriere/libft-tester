@@ -10,24 +10,40 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_strncmp
+/**
+ * @file ft_strncmp_test.c
+ * @brief Tests for ft_strncmp.
  *
- *	Compares ft_strncmp with the libc strncmp.
- *	Cases tested :
- *	1. identical strings;
- *	2. difference before n;
- *	3. difference after n : 0;
- *	4. n = 0 : always 0;
- *	5. s1 prefix of s2 : \0 compared with a letter;
- *	6. both empty;
- *	7. s1 empty;
- *	8. s2 empty;
- *	9. char > 127 : compared as unsigned char;
- *	10. difference after \0 : strncmp stops at \0, returns 0;
- *	11. n larger than the strings;
+ * Compares ft_strncmp with the libc strncmp.
+ *
+ * Cases tested:
+ * 1. identical strings;
+ * 2. a difference before n;
+ * 3. a difference after n: 0;
+ * 4. n = 0: always 0;
+ * 5. s1 is a prefix of s2: `\0` compared with a letter;
+ * 6. both strings empty;
+ * 7. s1 empty;
+ * 8. s2 empty;
+ * 9. chars > 127: compared as unsigned char;
+ * 10. a difference after a `\0`: strncmp stops at `\0`, returns 0;
+ * 11. n bigger than the strings.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_strncmp and strncmp with the same arguments and
+ * checks the results have the same sign.
+ *
+ * Only the sign matters: the exact value can be different from
+ * one libc to another.
+ *
+ * @param s1 First string.
+ * @param s2 Second string.
+ * @param n Maximum number of chars to compare.
+ * @return 0 if both functions agree, 1 otherwise.
+ */
 
 static int	ft_check_strncmp(const char *s1, const char *s2, size_t n)
 {
@@ -42,6 +58,13 @@ static int	ft_check_strncmp(const char *s1, const char *s2, size_t n)
 	else
 		return (0);
 }
+
+/**
+ * @brief Runs every ft_strncmp case and prints the result.
+ *
+ * Prints `ft_strncmp : OK` if all the cases pass,
+ * or `ft_strncmp : KO` as soon as one of them fails.
+ */
 
 void	ft_strncmp_test(void)
 {

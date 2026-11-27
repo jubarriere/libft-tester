@@ -10,21 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_itoa
+/**
+ * @file ft_itoa_test.c
+ * @brief Tests for ft_itoa.
  *
- *	Compares ft_itoa with the expected result written by hand.
- *	Cases tested :
- *	1. positive number;
- * 	2. negative number;
- * 	3. zero;
- *	4. single digit;
- *	5. power of 10;
- *	6. -1;
- *	7. INT_MAX;
- *	8. INT_MIN;
+ * Compares ft_itoa with the expected result, written by hand.
+ *
+ * Cases tested:
+ * 1. positive number;
+ * 2. negative number;
+ * 3. zero;
+ * 4. a single digit;
+ * 5. a power of 10;
+ * 6. -1;
+ * 7. INT_MAX;
+ * 8. INT_MIN.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Calls ft_itoa and compares the result with the expected
+ * string, then frees it.
+ *
+ * @param n The number to convert.
+ * @param expected The string ft_itoa should return.
+ * @return 0 if the result is the expected one, 1 otherwise.
+ */
 
 static int	ft_check_itoa(int n, char *expected)
 {
@@ -40,6 +52,13 @@ static int	ft_check_itoa(int n, char *expected)
 	free(ft_ret);
 	return (result);
 }
+
+/**
+ * @brief Runs every ft_itoa case and prints the result.
+ *
+ * Prints `ft_itoa : OK` if all the cases pass,
+ * or `ft_itoa : KO` as soon as one of them fails.
+ */
 
 void	ft_itoa_test(void)
 {

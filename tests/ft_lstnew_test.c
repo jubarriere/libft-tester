@@ -10,16 +10,27 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstnew
+/**
+ * @file ft_lstnew_test.c
+ * @brief Tests for ft_lstnew.
  *
- *	Builds a test list and checks the result of ft_lstnew.
- *	Cases tested :
- *	1. string literal as content;
- * 	2. int address as content;
- * 	3. NULL content : the node is still created;
+ * Creates nodes with different contents and checks each one.
+ *
+ * Cases tested:
+ * 1. a string literal as content;
+ * 2. the address of an int as content;
+ * 3. NULL content: the node must still be created.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Creates a node with ft_lstnew and checks its content
+ * and its next pointer, then frees it.
+ *
+ * @param content The content to store in the node.
+ * @return 0 if the node is right, 1 otherwise.
+ */
 
 static int	ft_check_lstnew(void *content)
 {
@@ -36,6 +47,13 @@ static int	ft_check_lstnew(void *content)
 	free(new_node);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_lstnew case and prints the result.
+ *
+ * Prints `ft_lstnew : OK` if all the cases pass,
+ * or `ft_lstnew : KO` as soon as one of them fails.
+ */
 
 void	ft_lstnew_test(void)
 {

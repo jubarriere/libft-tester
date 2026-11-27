@@ -10,15 +10,25 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstlast
+/**
+ * @file ft_lstlast_test.c
+ * @brief Tests for ft_lstlast.
  *
- *	Builds a test list and checks the result of ft_lstlast.
- *	Cases tested :
- *	1. list of 3 nodes : returns the last one;
- * 	2. empty list : NULL;
+ * Builds a small test list and checks what ft_lstlast does with it.
+ *
+ * Cases tested:
+ * 1. list of 3 nodes: returns the last one;
+ * 2. empty list: NULL.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief Runs every ft_lstlast case and prints the result.
+ *
+ * Prints `ft_lstlast : OK` if all the cases pass,
+ * or `ft_lstlast : KO` as soon as one of them fails.
+ */
 
 void	ft_lstlast_test(void)
 {

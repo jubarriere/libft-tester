@@ -10,7 +10,22 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+/**
+ * @file main.c
+ * @brief Entry point of the tester.
+ *
+ * Calls every test one after the other. Each one prints its own
+ * line, `OK` or `KO`.
+ */
+
 #include "tester.h"
+
+/**
+ * @brief Runs all the libft tests.
+ *
+ * @return Always 0: the results are read on the output, not in
+ * the exit code.
+ */
 
 int	main(void)
 {

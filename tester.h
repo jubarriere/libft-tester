@@ -10,6 +10,15 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+/**
+ * @file tester.h
+ * @brief Shared header of the tester.
+ *
+ * Includes the libc headers used by the tests, the libft header
+ * from the parent folder, and declares every test function.
+ * Each ft_xxx_test() is documented in its own file in tests/.
+ */
+
 #ifndef TESTER_H
 # define TESTER_H
 

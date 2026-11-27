@@ -10,25 +10,45 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_striteri
+/**
+ * @file ft_striteri_test.c
+ * @brief Tests for ft_striteri.
  *
- *	Compares ft_striteri with the expected result written by hand.
- *	Cases tested :
- *	1. normal string;
- * 	2. empty string
- * 	3. single char, index 0;
- *	4. already upper case : unchanged;
- *	5. f = NULL : string unchanged, no crash;
- *	6. s = NULL : no crash;
+ * Compares ft_striteri with the expected result, written by hand.
+ *
+ * Cases tested:
+ * 1. normal string;
+ * 2. empty string;
+ * 3. a single char, at index 0;
+ * 4. already uppercase: unchanged;
+ * 5. f = NULL: the string stays the same, no crash;
+ * 6. s = NULL: no crash.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief The function given to ft_striteri in the tests: it puts
+ * the letters at even indexes in uppercase, in place.
+ *
+ * @param i Index of the char in the string.
+ * @param c Pointer to the char to change.
+ */
 
 static void	ft_upper_even(unsigned int i, char *c)
 {
 	if (i % 2 == 0 && (*c >= 'a' && *c <= 'z'))
 		*c = *c - 32;
 }
+
+/**
+ * @brief Copies s into a buffer, runs ft_striteri on it and
+ * compares the buffer with the expected string.
+ *
+ * @param s The string to test (copied, so literals are fine).
+ * @param expected What the buffer should contain afterwards.
+ * @return 0 if the result is the expected one, 1 otherwise.
+ */
 
 static int	ft_check_striteri(char *s, char *expected)
 {
@@ -42,6 +62,13 @@ static int	ft_check_striteri(char *s, char *expected)
 		return (0);
 }
 
+/**
+ * @brief Checks the NULL cases: f = NULL must leave the string
+ * untouched, and s = NULL must not crash.
+ *
+ * @return 0 if the string is unchanged, 1 otherwise.
+ */
+
 static int	ft_check_striteri_null(void)
 {
 	char	buf[50];
@@ -53,6 +80,13 @@ static int	ft_check_striteri_null(void)
 	ft_striteri(NULL, ft_upper_even);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_striteri case and prints the result.
+ *
+ * Prints `ft_striteri : OK` if all the cases pass,
+ * or `ft_striteri : KO` as soon as one of them fails.
+ */
 
 void	ft_striteri_test(void)
 {
