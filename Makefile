@@ -65,7 +65,7 @@ all : $(NAME)
 	valgrind -q --leak-check=full --show-leak-kinds=all ./$(NAME)
 
 $(NAME) : $(HEADER) $(SRCS) $(LIBFT)
-	$(CC) $(FLAGS) $(SRCS) $(LIBFT) -o $(NAME)
+	$(CC) $(FLAGS) -I . $(SRCS) $(LIBFT) -o $(NAME)
 
 fast : $(NAME)
 	./$(NAME)
