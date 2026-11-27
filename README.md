@@ -79,31 +79,24 @@ For each function, the tester:
 - frees every allocated result, so that Valgrind only reports leaks coming from the library;
 - detects invalid reads and writes, even in functions that do not allocate memory.
 
-For the functions that take pointers, it also checks how they handle `NULL`
-arguments (see below).
+For the functions that take pointers, it also checks how they handle `NULL` arguments (see below).
 
 ### NULL safety
 
-This tester is stricter than most libft testers you'll find online: it also
-checks what happens when the functions receive `NULL`. The subject doesn't ask
-for it and the Moulinette doesn't test it, but a function that crashes on a
-`NULL` pointer is a real bug waiting to happen in later projects.
+This tester is stricter than most libft testers you'll find online: it also checks what happens when the functions receive `NULL`. The subject doesn't ask for it and the Moulinette doesn't test it, but a function that crashes on a `NULL` pointer is a real bug waiting to happen in later projects.
 
 Functions tested with `NULL`:
 
-| Function | Expected behaviour |
+| Function | Expected behavior |
 |---|---|
 | `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split`, `ft_strmapi` | return `NULL`, no crash |
 | `ft_striteri`, `ft_putstr_fd`, `ft_putendl_fd` | do nothing, no crash |
 | `ft_lstdelone`, `ft_lstclear`, `ft_lstiter` | do nothing, no crash |
 | `ft_lstmap` (`lst` or `f`) | return `NULL`, no crash |
 
-Because this isn't required, a `KO` on one of these cases doesn't mean your
-libft will fail the Moulinette. It means your function isn't protected
-against `NULL` yet.
+Because this isn't required, a `KO` on one of these cases doesn't mean your libft will fail the Moulinette. It means your function isn't protected against `NULL` yet.
 
-**About `f == NULL`:** some testers count a `return` on `f == NULL` as an
-error. The subject doesn't forbid it, so this tester expects it.
+**About `f == NULL`:** some testers count a `return` on `f == NULL` as an error. The subject doesn't forbid it, so this tester expects it.
 
 ### Structure
 
@@ -164,29 +157,20 @@ ft_isdigit : OK
 ```
 Each function prints `OK` if it passed all the tests, `KO` if not.
 
-`make` runs valgrind in quiet mode (-q), it only prints memory errors and leaks. If nothing but the test result is displayed, the functions have no leaks or invalid memory access.
+`make` runs Valgrind in quiet mode (-q), it only prints memory errors and leaks. If nothing but the test result is displayed, the functions have no leaks or invalid memory access.
 
 ## Known limitations
 
-For now, all the tests run in the same process. If one of your functions
-crashes (a segfault, for example), the whole tester stops and the tests after
-it are not run. The function that crashed is the one tested right after the
-last result printed (see the order in `main.c`).
+For now, all the tests run in the same process. If one of your functions crashes (a segfault, for example), the whole tester stops and the tests after it are not run. The function that crashed is the one tested right after the last result printed (see the order in `main.c`).
 
-This will be improved in a future version, so that a crash only marks that
-function as `KO` and the other tests keep running.
+This will be improved in a future version, so that a crash only marks that function as `KO` and the other tests keep running.
 
-The tester also doesn't fully follow the Norm yet: `main` and
-`ft_split_test` are longer than 25 lines, `ft_split_test` has too many
-variables, and a few arrays are declared and filled on the same line
-(`ft_split_test`, `ft_strlen_test`). This doesn't change the results, and
-it will be cleaned up later too.
+The tester also doesn't fully follow the Norm yet: `main` and `ft_split_test` are longer than 25 lines, `ft_split_test` has too many variables, and a few arrays are declared and filled on the same line (`ft_split_test`, `ft_strlen_test`). This doesn't change the results, and it will be cleaned up later too.
 
 ## Documentation
 
-The documentation is online: [jubarriere.github.io/libft-tester](https://jubarriere.github.io/libft-tester/)
-The code is commented with [Doxygen](https://www.doxygen.nl/), so you can
-generate an HTML documentation of every function in the tester.
+The documentation is online: [jubarriere.github.io/libft-tester](https://jubarriere.github.io/libft-tester/).
+The code is commented with [Doxygen](https://www.doxygen.nl/), so you can generate an HTML documentation of every function in the tester.
 
 ### Requirements
 
@@ -200,9 +184,7 @@ If it's missing:
 
 - **Fedora**: `sudo dnf install doxygen`
 - **Ubuntu / Debian**: `sudo apt install doxygen`
-- **No sudo (e.g. 42 computers)**: download the Linux binary from
-  [doxygen.nl/download.html](https://www.doxygen.nl/download.html),
-  extract it in your home folder and run it from there.
+- **No sudo (e.g. 42 computers)**: download the Linux binary from [doxygen.nl/download.html](https://www.doxygen.nl/download.html), extract it in your home folder and run it from there.
 
 ### Generate the docs
 
@@ -213,13 +195,11 @@ doxygen Doxyfile
 xdg-open docs/html/index.html
 ```
 
-The settings are in `Doxyfile`, and the generated files go in `docs/`
-(ignored by git).
+The settings are in `Doxyfile`, and the generated files go in `docs/` (ignored by git).
 
 ### Comment style
 
-Each file starts with a short block that lists the cases tested, and each
-function has a block like this one above it:
+Each file starts with a short block that lists the cases tested, and each function has a block like this one above it:
 
 ```
 /**
@@ -236,10 +216,7 @@ If you add a new test, copy this block and adapt it.
 - The 42 Libft subject for the expected behavior of each function;
 - All the `man` pages (`man strcpy`, `man memmove`, etc.);
 - [Doxygen](https://www.doxygen.nl/) and its [manual](https://www.doxygen.nl/manual/index.html), for the code documentation;
-- Other testers I ran my libft through:
-  [libftTester](https://github.com/Tripouille/libftTester) by Tripouille,
-  [testeur_des_fous](https://github.com/SplatchAFK/testeur_des_fous) by SplatchAFK and
-  [libft_tester](https://github.com/Sfabi28/libft_tester) by Sfabi28.
+- Other testers I ran my libft through: [libftTester](https://github.com/Tripouille/libftTester) by Tripouille, [testeur_des_fous](https://github.com/SplatchAFK/testeur_des_fous) by SplatchAFK and [libft_tester](https://github.com/Sfabi28/libft_tester) by Sfabi28.
 
 ### AI usage
 AI was used to explain some concepts (Valgrind, Makefile), to write this README, and to write the Doxygen comments from my original comments. The test code was written and understood by me.
