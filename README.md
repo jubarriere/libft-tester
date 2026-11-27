@@ -73,12 +73,14 @@ Libft Tester is a tester for the 42 Libft project. It checks the 43 functions of
 
 ### Features
 
-For each function, the tester :
-- compare the result with the libc equivalent (if it exists);
+For each function, the tester:
+- compares the result with the libc equivalent (if it exists);
 - checks edge cases;
 - frees every allocated result, so that Valgrind only reports leaks coming from the library;
-- detects invalid reads and writes, even in functions that do not allocate memory;
-- checks how the functions handle `NULL` arguments (see below).
+- detects invalid reads and writes, even in functions that do not allocate memory.
+
+For the functions that take pointers, it also checks how they handle `NULL`
+arguments (see below).
 
 ### NULL safety
 
@@ -122,11 +124,12 @@ libft-tester/
 
 ### Requirements
 - Linux;
-- `cc`, `make` and Valgrind.
+- `cc`, `make` and Valgrind;
+- glibc 2.38 or later, for `strlcpy` and `strlcat` (check with `ldd --version`).
 
 ### Installation
 
-Git clone the tester **inside** the `libft` folder :
+Git clone the tester **inside** the `libft` folder:
 ```bash
 cd libft
 git clone https://github.com/jubarriere/libft-tester.git
@@ -142,17 +145,17 @@ make fast   #build the tester and run the tests without valgrind
 make clean  #remove the tester
 make re     #rebuild the tester and run the tests under valgrind
 ```
-The tester is compiled with `-Wall -Wextra -Werror -g`, the header is searched in the parent folder, and the program is linked with the libft archive from the parent folder.
+The tester is compiled with `-Wall -Wextra -Werror -g`. `tester.h` is found with `-I .`, `libft.h` is included from the parent folder, and the program is linked with the libft archive from the parent folder.
 
 ### Execution
 
 `make` builds and runs the tests automatically.
-Once built, the tester can also be run directly without Valgrind (same as `make fast`) :
+Once built, the tester can also be run directly without Valgrind (same as `make fast`):
 ```bash
 ./tester
 ```
 
-Example output :
+Example output:
 ```bash
 $   make
 ft_isalpha : OK
@@ -163,6 +166,21 @@ Each function prints `OK` if it passed all the tests, `KO` if not.
 
 `make` runs valgrind in quiet mode (-q), it only prints memory errors and leaks. If nothing but the test result is displayed, the functions have no leaks or invalid memory access.
 
+## Known limitations
+
+For now, all the tests run in the same process. If one of your functions
+crashes (a segfault, for example), the whole tester stops and the tests after
+it are not run. The function that crashed is the one tested right after the
+last result printed (see the order in `main.c`).
+
+This will be improved in a future version, so that a crash only marks that
+function as `KO` and the other tests keep running.
+
+The tester also doesn't fully follow the Norm yet: `main` and
+`ft_split_test` are longer than 25 lines, `ft_split_test` has too many
+variables, and a few arrays are declared and filled on the same line
+(`ft_split_test`, `ft_strlen_test`). This doesn't change the results, and
+it will be cleaned up later too.
 
 ## Documentation
 
@@ -202,7 +220,7 @@ The settings are in `Doxyfile`, and the generated files go in `docs/`
 Each file starts with a short block that lists the cases tested, and each
 function has a block like this one above it:
 
-```c
+```
 /**
  * @brief What the function does, in one line.
  *
@@ -215,7 +233,12 @@ If you add a new test, copy this block and adapt it.
 
 ## Resources
 - The 42 Libft subject for the expected behavior of each function;
-- All the `man` pages (`man strcpy`, `man memmove`, etc.).
+- All the `man` pages (`man strcpy`, `man memmove`, etc.);
+- [Doxygen](https://www.doxygen.nl/) and its [manual](https://www.doxygen.nl/manual/index.html), for the code documentation;
+- Other testers I ran my libft through:
+  [libftTester](https://github.com/Tripouille/libftTester) by Tripouille,
+  [testeur_des_fous](https://github.com/SplatchAFK/testeur_des_fous) by SplatchAFK and
+  [libft_tester](https://github.com/Sfabi28/libft_tester) by Sfabi28.
 
 ### AI usage
-AI was used to explain some concepts (Valgrind, Makefile), and to write this README. The tests code was written and understood by me.
+AI was used to explain some concepts (Valgrind, Makefile), to write this README, and to write the Doxygen comments from my original comments. The test code was written and understood by me.
