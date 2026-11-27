@@ -10,19 +10,37 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*	42 libft tester | ft_lstmap
+/**
+ * @file ft_lstmap_test.c
+ * @brief Tests for ft_lstmap.
  *
- *	Builds a test list and checks the result of ft_lstmap.
- *	Cases tested :
- *	1. the new list has the transformed contents, in the same order;
- * 	2. the new list has exactly 3 nodes;
- * 	3. the old list is untouched;
- * 	4. the new list uses new nodes;
- * 	5. lst = NULL : returns NULL;
- * 	Run make : Valgrind must report no leaks in either list.
+ * Builds a small test list and checks what ft_lstmap does with it.
+ *
+ * Cases tested:
+ * 1. the new list has the changed contents, in the same order;
+ * 2. the new list has exactly 3 nodes;
+ * 3. the old list stays untouched;
+ * 4. the new list uses new nodes;
+ * 5. lst = NULL: returns NULL;
+ * 6. f = NULL: returns NULL.
+ *
+ * @note Run `make`: Valgrind must not report any leak, in either
+ * list.
  */
 
-#include "../tester.h"
+#include "tester.h"
+
+/**
+ * @brief The function given to ft_lstmap in the tests: it
+ * returns a copy of the content with the letters at even
+ * indexes in uppercase.
+ *
+ * The original content isn't touched, so I can check the old
+ * list afterwards.
+ *
+ * @param content The node content, used as a char *.
+ * @return The new string, or NULL if strdup fails.
+ */
 
 static void	*ft_upper_copy(void *content)
 {
@@ -42,6 +60,17 @@ static void	*ft_upper_copy(void *content)
 	return (copy);
 }
 
+/**
+ * @brief Checks that a list has exactly 3 nodes with the
+ * expected contents, in order.
+ *
+ * @param lst The list to check.
+ * @param s1 Expected content of the first node.
+ * @param s2 Expected content of the second node.
+ * @param s3 Expected content of the third node.
+ * @return 0 if the list is right, 1 otherwise.
+ */
+
 static int	ft_check_lstmap(t_list *lst, char *s1, char *s2, char *s3)
 {
 	if (lst == NULL || lst->next == NULL || lst->next->next == NULL)
@@ -52,6 +81,13 @@ static int	ft_check_lstmap(t_list *lst, char *s1, char *s2, char *s3)
 		return (1);
 	return (0);
 }
+
+/**
+ * @brief Runs every ft_lstmap case and prints the result.
+ *
+ * Prints `ft_lstmap : OK` if all the cases pass,
+ * or `ft_lstmap : KO` as soon as one of them fails.
+ */
 
 void	ft_lstmap_test(void)
 {
@@ -68,6 +104,10 @@ void	ft_lstmap_test(void)
 	i = i + ft_check_lstmap(new_lst, "A", "B", "C");
 	i = i + ft_check_lstmap(head, "a", "b", "c");
 	if (new_lst == head)
+		i = 1;
+	if (ft_lstmap(NULL, ft_upper_copy, free) != NULL)
+		i = 1;
+	if (ft_lstmap(head, NULL, free) != NULL)
 		i = 1;
 	ft_lstclear(&head, free);
 	ft_lstclear(&new_lst, free);
