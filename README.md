@@ -182,6 +182,7 @@ doxygen --version
 
 If it's missing:
 
+- **macOS**: `brew install doxygen`
 - **Fedora**: `sudo dnf install doxygen`
 - **Ubuntu / Debian**: `sudo apt install doxygen`
 - **No sudo (e.g. 42 computers)**: download the Linux binary from [doxygen.nl/download.html](https://www.doxygen.nl/download.html), extract it in your home folder and run it from there.
@@ -201,7 +202,7 @@ The settings are in `Doxyfile`, and the generated files go in `docs/` (ignored b
 
 Each file starts with a short block that lists the cases tested, and each function has a block like this one above it:
 
-```
+```c
 /**
  * @brief What the function does, in one line.
  *
