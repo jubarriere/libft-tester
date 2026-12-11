@@ -104,12 +104,14 @@ Because this isn't required, a `KO` on one of these cases doesn't mean your libf
 libft-tester/
 |__ Makefile
 |__ Doxyfile
-|__ main.c
-|__ tester.h
-|__ tests/
-|   |__ ft_isalpha_test.c
-|   |__ ft_isdigit_test.c
-|   |__ ...
+|__ includes/
+|   |__ tester.h
+|__ srcs/
+|   |__ main.c
+|   |__ tests/
+|       |__ ft_isalpha_test.c
+|       |__ ft_isdigit_test.c
+|       |__ ...
 |__ README.md
 ```
 
@@ -128,7 +130,7 @@ cd libft
 git clone https://github.com/jubarriere/libft-tester.git
 cd libft-tester
 ```
-The tester expects `libft.a` in the parent folder, and `libft.h` either in the parent folder or in its `includes/` folder. If `libft.a` does not exist yet, it is built automatically with the library's Makefile.
+The tester expects `libft.a` and `libft.h` in the parent folder, as required by the subject. A `libft.h` placed in an `includes/` folder is also supported. If `libft.a` does not exist yet, it is built automatically with the library's Makefile.
 
 ### Compilation
 
@@ -138,7 +140,7 @@ make fast   #build the tester and run the tests without valgrind
 make clean  #remove the tester
 make re     #rebuild the tester and run the tests under valgrind
 ```
-The tester is compiled with `-Wall -Wextra -Werror -g`. `tester.h` is found with `-I .`, `libft.h` with `-I ..` or `-I ../includes`, and the program is linked with the libft archive from the parent folder.
+The tester is compiled with `-Wall -Wextra -Werror -g`. `tester.h` is found with `-I includes`, `libft.h` with `-I ..` or `-I ../includes`, and the program is linked with the libft archive from the parent folder.
 
 ### Execution
 
@@ -161,7 +163,7 @@ Each function prints `OK` if it passed all the tests, `KO` if not.
 
 ## Known limitations
 
-For now, all the tests run in the same process. If one of your functions crashes (a segfault, for example), the whole tester stops and the tests after it are not run. The function that crashed is the one tested right after the last result printed (see the order in `main.c`).
+For now, all the tests run in the same process. If one of your functions crashes (a segfault, for example), the whole tester stops and the tests after it are not run. The function that crashed is the one tested right after the last result printed (see the order in `srcs/main.c`).
 
 This will be improved in a future version, so that a crash only marks that function as `KO` and the other tests keep running.
 
