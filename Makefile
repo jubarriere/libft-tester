@@ -12,7 +12,7 @@
 
 NAME = tester
 CC = cc
-HEADER = ../libft.h
+HEADER = $(wildcard ../libft.h ../includes/libft.h)
 LIBFT = ../libft.a
 FLAGS = -Werror -Wall -Wextra -g
 SRCS =	main.c				\
@@ -65,7 +65,7 @@ all : $(NAME)
 	valgrind -q --leak-check=full --show-leak-kinds=all ./$(NAME)
 
 $(NAME) : $(HEADER) $(SRCS) $(LIBFT)
-	$(CC) $(FLAGS) -I . $(SRCS) $(LIBFT) -o $(NAME)
+	$(CC) $(FLAGS) -I . -I .. -I ../includes $(SRCS) $(LIBFT) -o $(NAME)
 
 fast : $(NAME)
 	./$(NAME)

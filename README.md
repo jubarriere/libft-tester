@@ -128,7 +128,7 @@ cd libft
 git clone https://github.com/jubarriere/libft-tester.git
 cd libft-tester
 ```
-The tester expects `libft.a` and `libft.h` in the parent folder. If `libft.a` does not exist yet, it is built automatically with the library's Makefile.
+The tester expects `libft.a` in the parent folder, and `libft.h` either in the parent folder or in its `includes/` folder. If `libft.a` does not exist yet, it is built automatically with the library's Makefile.
 
 ### Compilation
 
@@ -138,7 +138,7 @@ make fast   #build the tester and run the tests without valgrind
 make clean  #remove the tester
 make re     #rebuild the tester and run the tests under valgrind
 ```
-The tester is compiled with `-Wall -Wextra -Werror -g`. `tester.h` is found with `-I .`, `libft.h` is included from the parent folder, and the program is linked with the libft archive from the parent folder.
+The tester is compiled with `-Wall -Wextra -Werror -g`. `tester.h` is found with `-I .`, `libft.h` with `-I ..` or `-I ../includes`, and the program is linked with the libft archive from the parent folder.
 
 ### Execution
 
