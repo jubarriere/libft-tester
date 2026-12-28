@@ -6,7 +6,7 @@
 /*   By: julbarri <julbarri@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 11:02:46 by julbarri          #+#    #+#             */
-/*   Updated: 2026/11/19 23:23:07 by julbarri         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:18:02 by julbarri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,12 @@
  * @file tester.h
  * @brief Shared header of the tester.
  *
- * Includes the libc headers used by the tests, the libft header
- * from the parent folder, and declares every test function.
- * Each ft_xxx_test() is documented in its own file in tests/.
+ * Includes the libc headers used by the tests (and `sys/wait.h`
+ * for `waitpid`), the libft header (at the root of the libft or in
+ * its includes/ folder), and declares the runner and every test
+ * function.
+ * The runner is documented in main.c; each ft_xxx_test() is
+ * documented in its own file in tests/.
  */
 
 #ifndef TESTER_H
@@ -30,7 +33,14 @@
 # include <string.h>
 # include <unistd.h>
 # include <stdint.h>
+# include <sys/wait.h>
 # include "libft.h"
+
+/* Runner */
+void	ft_run_test(char *name, void (*test)(void));
+void	ft_run_libc_tests(void);
+void	ft_run_additional_tests(void);
+void	ft_run_list_tests(void);
 
 /* Part 1 - Libc functions */
 void	ft_isalpha_test(void);
@@ -87,5 +97,11 @@ void	ft_create_nodes(t_list **head, t_list **node_a, t_list **node_b,
 			t_list **node_c);
 void	ft_create_nodes_alloc(t_list **head, t_list **node_a, t_list **node_b,
 			t_list **node_c);
+
+/* Runner */
+void	ft_run_test(char *name, void (*test)(void));
+void	ft_run_libc_tests(void);
+void	ft_run_additional_tests(void);
+void	ft_run_list_tests(void);
 
 #endif
