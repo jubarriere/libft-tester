@@ -77,7 +77,8 @@ For each function, the tester:
 - compares the result with the libc equivalent (if it exists);
 - checks edge cases;
 - frees every allocated result, so that Valgrind only reports leaks coming from the library;
-- detects invalid reads and writes, even in functions that do not allocate memory.
+- detects invalid reads and writes, even in functions that do not allocate memory;
+- runs in its own child process (`fork`): if the function crashes (segfault, bus error, double free...), it is marked `KO (crash)` and the other tests keep running.
 
 For the functions that take pointers, it also checks how they handle `NULL` arguments (see below).
 
@@ -157,17 +158,13 @@ ft_isalpha : OK
 ft_isdigit : OK
 ...
 ```
-Each function prints `OK` if it passed all the tests, `KO` if not.
+Each function prints `OK` if it passed all the tests, `KO` if not, and `KO (crash)` if it crashed.
 
 `make` runs Valgrind in quiet mode (-q), it only prints memory errors and leaks. If nothing but the test result is displayed, the functions have no leaks or invalid memory access.
 
 ## Known limitations
 
-For now, all the tests run in the same process. If one of your functions crashes (a segfault, for example), the whole tester stops and the tests after it are not run. The function that crashed is the one tested right after the last result printed (see the order in `srcs/main.c`).
-
-This will be improved in a future version, so that a crash only marks that function as `KO` and the other tests keep running.
-
-The tester also doesn't fully follow the Norm yet: `main` and `ft_split_test` are longer than 25 lines, `ft_split_test` has too many variables, and a few arrays are declared and filled on the same line (`ft_split_test`, `ft_strlen_test`). This doesn't change the results, and it will be cleaned up later too.
+`ft_split_test` is longer than 25 lines, so it doesn't follow the Norm yet. This doesn't change the results.
 
 ## Documentation
 
