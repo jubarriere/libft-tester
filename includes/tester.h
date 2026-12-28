@@ -98,10 +98,4 @@ void	ft_create_nodes(t_list **head, t_list **node_a, t_list **node_b,
 void	ft_create_nodes_alloc(t_list **head, t_list **node_a, t_list **node_b,
 			t_list **node_c);
 
-/* Runner */
-void	ft_run_test(char *name, void (*test)(void));
-void	ft_run_libc_tests(void);
-void	ft_run_additional_tests(void);
-void	ft_run_list_tests(void);
-
 #endif
