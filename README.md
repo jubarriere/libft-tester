@@ -166,6 +166,8 @@ Each function prints `OK` if it passed all the tests, `KO` if not, and `KO (cras
 
 `ft_split_test` is longer than 25 lines, so it doesn't follow the Norm yet. This doesn't change the results.
 
+When a function crashes, the tester shows which function crashed (`KO (crash)`), but not which test case. This could be improved later, for example with a signal handler in the child process that prints the number of the case running when the crash happens.
+
 ## Documentation
 
 The documentation is online: [jubarriere.github.io/libft-tester](https://jubarriere.github.io/libft-tester/).
